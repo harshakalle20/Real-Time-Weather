@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="main-panel">
+        <h1>Real-Time Weather</h1>
+        <div class="search-box">
+            <label class="sr-only" for="cityInput">City name</label>
+            <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off" aria-describedby="errorMsg">
+            <button type="button" onclick="getWeather()" aria-label="Search weather">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+        </div>
+        
+        <div id="errorMsg" class="error-msg" role="alert" aria-live="polite"></div>
+
+        <!-- Current Weather -->
+        <div id="weatherInfo" class="weather-card hidden" aria-live="polite">
+            <h2 id="cityName">City Name</h2>
+            <div class="temp-box">
+                <img id="weatherIcon" src="" alt="">
+                <h1 id="temperature">0°C</h1>
+            </div>
+            <h3 id="description">Description</h3>
+            <div class="details">
+                <div><i class="fa-solid fa-droplet" aria-hidden="true"></i><p>Humidity</p><span id="humidity">0%</span></div>
+                <div><i class="fa-solid fa-wind" aria-hidden="true"></i><p>Wind</p><span id="windSpeed">0 m/s</span></div>
+                <div><i class="fa-solid fa-temperature-half" aria-hidden="true"></i><p>Feels Like</p><span id="feelsLike">0°C</span></div>
+            </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div id="forecastSection" class="hidden">
+            <div class="forecast-heading">
+                <h3>Five-day outlook</h3>
+                <span>Up to five local forecast days</span>
+            </div>
+            <div class="forecast-grid" id="forecastGrid">
+                <!-- JS will inject items here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Searches Sidebar (Only visible if logged in) -->
+    {% if current_user.is_authenticated %}
+    <div class="sidebar">
+        <h3>Recent Searches</h3>
+        <ul id="historyList">
+            {% for item in history|reverse %}
+                <li onclick="searchFromHistory('{{ item.city_name }}')">{{ item.city_name }}</li>
+            {% else %}
+                <li>No recent searches.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
