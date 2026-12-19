@@ -1,4 +1,4 @@
-# 🌦️ Real-Time Weather Dashboard
+# 🌦️ Real-Time Weather 
 
 An advanced, full-stack **Real-Time Weather Application** built with Python (Flask) and Vanilla JavaScript. It fetches current weather and a 5-day forecast from OpenWeatherMap, with user authentication, search history, caching, and API rate limiting.
 
